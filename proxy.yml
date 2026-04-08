@@ -1,0 +1,25 @@
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: rule
+log-level: info
+
+proxies:
+  - name: "百度隧道"
+    type: http
+    server: cloudnproxy.baidu.com
+    port: 443
+    headers:
+      Host: "sptest.baidu.com"
+      X-T5-Auth: "482857715"
+      User-Agent: "okhttp/3.11.0 Dalvik/2.1.0 (Linux; Build/RKQ1.200826.002) baiduboxapp/11.0.5.12 (Baidu; P1 11)"
+
+proxy-groups:
+  - name: 🚀 节点选择
+    type: select
+    proxies:
+      - "百度隧道"
+      - DIRECT
+
+rules:
+  - MATCH, 🚀 节点选择
